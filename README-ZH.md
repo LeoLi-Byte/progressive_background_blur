@@ -215,20 +215,20 @@ Positioned.fill(
 
 ## 参数说明
 
-| 参数           | 类型                  | 默认值                      | 说明                                                                                |
-|--------------|---------------------|--------------------------|-----------------------------------------------------------------------------------|
-| `begin`      | `AlignmentGeometry` | `Alignment.topCenter`    | 渐变起点在组件区域内的对齐位置                                                                   |
-| `end`        | `AlignmentGeometry` | `Alignment.bottomCenter` | 渐变终点在组件区域内的对齐位置                                                                   |
+| 参数         | 类型                | 默认值                   | 说明                                                                                                                                    |
+|--------------|---------------------|--------------------------|-----------------------------------------------------------------------------------------------------------------------------------------|
+| `begin`      | `AlignmentGeometry` | `Alignment.topCenter`    | 渐变起点在组件区域内的对齐位置                                                                                                          |
+| `end`        | `AlignmentGeometry` | `Alignment.bottomCenter` | 渐变终点在组件区域内的对齐位置                                                                                                          |
 | `sigmaStart` | `double`            | `0`                      | 起点的高斯模糊 sigma，对应 Figma **Start**；原样写入着色器，单位与背景快照纹理一致（物理像素），取值范围 0～100（含端点），超出会被钳制 |
-| `sigmaEnd`   | `double`            | 必填                       | 终点的高斯模糊 sigma，对应 Figma **End**；规则同 `sigmaStart`                                   |
+| `sigmaEnd`   | `double`            | 必填                     | 终点的高斯模糊 sigma，对应 Figma **End**；规则同 `sigmaStart`                                                                           |
 | `child`      | `Widget?`           | `null`                   | 绘制在模糊层之上的子组件，可空；为空时仍会对组件自身区域应用模糊（区域大小由父级约束决定），仅不绘制前景内容                            |
 
 静态成员：
 
-| 成员                               | 说明                                             |
-|----------------------------------|------------------------------------------------|
+| 成员                             | 说明                                                             |
+|----------------------------------|------------------------------------------------------------------|
 | `ProgressiveBlur.precache()`     | 预编译并缓存着色器程序，建议在 `main()` 中 `runApp` 之前 `await` |
-| `ProgressiveBlur.shaderAssetKey` | 着色器资源 Key（`lib/shaders/progressive_blur.frag`） |
+| `ProgressiveBlur.shaderAssetKey` | 着色器资源 Key（`lib/shaders/progressive_blur.frag`）            |
 | `ProgressiveBlur.maxSigma`       | sigma 取值上限常量，值为 `100`（含），与 Figma 限制一致          |
 
 ## 实现原理
