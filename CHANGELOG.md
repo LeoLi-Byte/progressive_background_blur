@@ -1,3 +1,10 @@
+## Unreleased
+
+* **Breaking:** removed the unused `ProgressiveBackgroundBlur.getPlatformVersion()` method-channel template, its platform interface and native method-channel dependency (`plugin_platform_interface`), along with the obsolete Dart template tests. Consumers should use `ProgressiveBlur` directly; there is no replacement for `getPlatformVersion()`.
+* Reduced render-object update overhead by batching begin/end/sigma/viewport changes into one repaint notification and avoiding per-paint closure and filter-field allocations. Shader loading is now shared by concurrent widget instances.
+* Optimized the Gaussian fragment loop by reusing weights for symmetric positive/negative taps, halving exponential calculations and loop iterations without changing the maximum 255-tap kernel.
+* Simplified the example configuration and replaced the stale platform-version integration test with focused `ProgressiveBlur` widget behavior tests. The obsolete iOS/macOS `RunnerTests` targets and generated plugin-registrant archive entries were also removed.
+
 ## 1.0.1
 
 * Added a `.pubignore` file to keep `CLAUDE.md` and the `.claude/` directory out of the pub.dev package archive. No changes to the public API or runtime behavior.

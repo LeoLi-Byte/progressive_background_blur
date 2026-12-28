@@ -1,17 +1,12 @@
 # progressive_background_blur_example
 
-Demonstrates how to use the progressive_background_blur plugin.
+`ProgressiveBlur` 的示例应用：在可滚动的彩色列表上放置底部模糊工具栏，并通过顶部滑杆实时调整 `sigmaEnd`。
 
-## Getting Started
+## 运行
 
-This project is a starting point for a Flutter application.
+```bash
+flutter pub get
+flutter run
+```
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+请选择已启用 Impeller 的设备；不支持着色器背景滤镜的后端会自动降级为普通子组件。
